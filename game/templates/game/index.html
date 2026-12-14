@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gołębia Wieża</title>
+  <link rel="stylesheet" href="{% static 'game/style.css' %}">
+</head>
+<body>
+  <main class="wrap">
+    <h1>🕊️ Gołębia Wieża</h1>
+    <p class="subtitle">Odbijaj się od lodowych ścian i wspinaj coraz wyżej!</p>
+    <section class="gamebox">
+      <div class="hud"><span id="height">Wysokość: 0 m</span><span id="best">Rekord: 0 m</span></div>
+      <canvas id="game" width="480" height="640" aria-label="Gra Gołębia Wieża"></canvas>
+      <div class="start" id="start">
+        <h2>Gotowy na gruchanie?</h2>
+        <p>Spacja = skok / odbicie od ściany. Zbieraj combo!</p>
+        <button id="startBtn">GRAJ</button>
+      </div>
+    </section>
+    <p class="hint">Sterowanie: A/D lub ←/→ · Skok i wall-jump: SPACJA</p>
+  </main>
+
+  <div class="overlay" id="wheelOverlay" role="dialog" aria-modal="true">
+    <div class="panel">
+      <h2 id="endTitle">Koniec gry!</h2>
+      <p>Jeden malutki wycinek. Reszta to „brak specjalnej nagrody”.</p>
+      <div class="wheelbox">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="500" height="500"></canvas>
+      </div>
+      <div id="result">Koło już się kręci…</div>
+      <button id="againBtn" hidden>ZAGRAJ PONOWNIE</button>
+      
+    </div>
+  </div>
+  <script src="{% static 'game/game.js' %}"></script>
+</body>
+</html>
